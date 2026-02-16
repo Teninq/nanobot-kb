@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nanobot-kb"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Pluggable knowledge base for nanobot, powered by RAG-Anything + LightRAG"
+license = "MIT"
+readme = {text = "Pluggable knowledge base for nanobot, powered by RAG-Anything + LightRAG", content-type = "text/plain"}
+
+dependencies = [
+    "mcp>=1.0.0",
+    "raganything>=1.2.0",
+    "litellm>=1.0.0",
+]
+
+[project.optional-dependencies]
+mineru = ["magic-pdf[full]>=0.9.0"]
+docling = ["docling>=2.0.0"]
+pg = ["asyncpg", "psycopg[binary,pool]"]
+milvus = ["pymilvus"]
+qdrant = ["qdrant-client>=1.7.0"]
+neo4j = ["neo4j"]
+all = ["nanobot-kb[mineru,pg,neo4j]"]
+dev = ["pytest", "pytest-asyncio"]
+
+[project.scripts]
+nanobot-kb = "nanobot_kb.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["nanobot_kb"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
